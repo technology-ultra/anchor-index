@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import EntryCard from '../../components/EntryCard.astro';
+import { getEntriesByKind } from '../../lib/entries';
+const entries = await getEntriesByKind('software');
+---
+
+<Base title="Software & Projects" description="High-value software and open-source projects, with license, maintenance status, and release hashes.">
+  <h2>Software &amp; projects</h2>
+  <p class="lede">Software worth depending on — with its license, its maintenance status, and the hash of the release you would actually download.</p>
+  {entries.length === 0 ? <div class="empty">No entries published yet. The first entries are being verified.</div> : entries.map((e) => <EntryCard entry={e} />)}
+</Base>
