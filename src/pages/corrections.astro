@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Corrections" description="How errors are handled: corrections are recorded on the entry, never silently edited away.">
+  <h2>Corrections</h2>
+  <p class="lede">Errors are corrected in public, on the entry itself.</p>
+  <ul>
+    <li>We never silently rewrite an entry. A correction records the date, what changed, and why.</li>
+    <li>If an entry should not have been included, it is marked as retracted with the reason, not deleted without a trace.</li>
+    <li>Hash errors are treated as the most serious kind: the wrong value, the right value, and how the mistake happened are all recorded.</li>
+    <li>Source links are re-checked periodically; each entry shows when it was last verified.</li>
+  </ul>
+  <p>
+    Found an error? Open an issue in the public content repository, linked from
+    the site footer once the repository is public. A specific claim with a
+    better source is the fastest way to get a correction published.
+  </p>
+</Base>
