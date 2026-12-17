@@ -1,0 +1,56 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'High-signal public information, preserved with proof. Curated security events, software, and AI models — with sources and hashes.' } = Astro.props;
+const pageTitle = title === 'Home' ? 'The Anchor Index — Public Information Digest' : `${title} · The Anchor Index`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="The Anchor Index" href="/rss.xml" />
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap">
+        <div class="kicker">Public Information Digest</div>
+        <h1><a href="/">The Anchor Index</a></h1>
+        <p class="tagline">High-signal public information, preserved with proof.</p>
+        <nav class="main">
+          <a href="/security/">Security</a>
+          <a href="/software/">Software</a>
+          <a href="/models/">AI Models</a>
+          <a href="/timeline/">Timeline</a>
+          <a href="/standards/">Standards</a>
+          <a href="/search/">Search</a>
+          <a href="/about/">About</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="wrap">
+        <slot />
+      </div>
+    </main>
+    <footer class="site">
+      <div class="wrap">
+        <p>
+          The Anchor Index · <a href="/standards/">Inclusion standards</a> ·
+          <a href="/corrections/">Corrections</a> · <a href="/disclaimer/">Disclaimer</a> ·
+          <a href="/rss.xml">RSS</a> · <a href="/manifest.json">Manifest</a> ·
+          <a href="https://github.com/technology-ultra/anchor-index">Source &amp; history</a>
+        </p>
+        <p>Every entry cites its sources. Every hash states where it came from. Corrections are public.</p>
+      </div>
+    </footer>
+  </body>
+</html>
