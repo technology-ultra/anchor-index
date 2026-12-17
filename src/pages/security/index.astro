@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import EntryCard from '../../components/EntryCard.astro';
+import { getEntriesByKind } from '../../lib/entries';
+const entries = await getEntriesByKind('security');
+---
+
+<Base title="Security" description="Security events that changed something: actively exploited flaws, supply-chain compromises, and incidents with lasting consequences.">
+  <h2>Security events</h2>
+  <p class="lede">Not every vulnerability — only the events that were exploited, broke trust in the supply chain, or changed how the industry works.</p>
+  {entries.length === 0 ? <div class="empty">No entries published yet. The first entries are being verified.</div> : entries.map((e) => <EntryCard entry={e} />)}
+</Base>
