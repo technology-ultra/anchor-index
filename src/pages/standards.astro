@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Inclusion Standards" description="The public standard every entry must pass: hard gates, five-dimension scoring, and the hash policy.">
+  <h2>Inclusion standards</h2>
+  <p class="lede">
+    This standard is public so it can be challenged. If an entry does not meet
+    it, the entry does not belong here — tell us.
+  </p>
+
+  <h3>Hard gates</h3>
+  <p>Every candidate must pass all three:</p>
+  <ul>
+    <li><strong>Traceable source.</strong> An official announcement, vendor advisory, project release, or model card — not only second-hand reporting.</li>
+    <li><strong>One-sentence importance.</strong> We can state plainly why it matters and who is affected.</li>
+    <li><strong>Not marketing, not rumor, not a duplicate.</strong> Follow-up reporting updates the original entry instead of creating a new one.</li>
+  </ul>
+
+  <h3>Scoring</h3>
+  <table>
+    <thead><tr><th>Dimension</th><th>The question</th></tr></thead>
+    <tbody>
+      <tr><td>Impact</td><td>How many people or systems are affected, and how critical are they?</td></tr>
+      <tr><td>Irreversibility</td><td>What does it cost to miss this — active exploitation, supply-chain contamination, a license change?</td></tr>
+      <tr><td>Longevity</td><td>Will this still be worth looking up in a year?</td></tr>
+      <tr><td>Verifiability</td><td>Is there an anchor to check — a hash, a signature, a CVE, an exact version?</td></tr>
+      <tr><td>Scarcity</td><td>Is this already well covered elsewhere? If so, we only add it when we can add the verification layer.</td></tr>
+    </tbody>
+  </table>
+  <p>Each dimension scores 0–2. <strong>8–10 is tier S</strong>, featured. <strong>6–7 is tier A</strong>, indexed. Below 6, it is not published. A week with nothing worth indexing is published as exactly that.</p>
+
+  <h3>Category gates</h3>
+  <ul>
+    <li><strong>Security:</strong> actively exploited, affects critical infrastructure, compromises the supply chain, or changed industry practice. An ordinary CVE does not qualify on its own.</li>
+    <li><strong>Software:</strong> clear license, known maintenance status, solves a real problem, and has a verifiable release artifact. Popularity is not a reason.</li>
+    <li><strong>AI models:</strong> official model card, clear license, and weights or official hashes that pin down exactly which model this is. Hype without verifiable identity does not qualify.</li>
+  </ul>
+
+  <h3>Hash policy</h3>
+  <p>
+    A hash is only useful where it proves integrity, so we never attach one for
+    decoration. Software releases and model weight files carry SHA-256 values,
+    each labeled as <em>published by the official source</em>, <em>computed by
+    us</em> from the official download (with the date), or <em>not provided</em>.
+    Security events do not get a hash of a news article; they carry checkable
+    anchors instead — CVE identifiers, CISA KEV status, affected version
+    ranges, and the official advisory. Where an official file exists, its hash
+    is listed.
+  </p>
+  <p>
+    This site publishes a <a href="/manifest.json">manifest</a> of its entries,
+    and its content lives in a public Git repository. The index itself is
+    verifiable, not only the things it indexes.
+  </p>
+</Base>
