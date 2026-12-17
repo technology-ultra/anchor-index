@@ -1,0 +1,96 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { KIND_LABEL, fmtDate, scoreTotal, type EntryKind } from '../../lib/entries';
+
+export async function getStaticPaths() {
+  const kinds: EntryKind[] = ['security', 'software', 'models'];
+  const paths = [];
+  for (const kind of kinds) {
+    const items = await getCollection(kind, ({ data }) => !data.draft);
+    for (const item of items) {
+      paths.push({ params: { id: item.id }, props: { kind, item } });
+    }
+  }
+  return paths;
+}
+
+const { kind, item } = Astro.props;
+const d = item.data;
+const { Content } = await render(item);
+const entryLike = { kind, id: item.id, data: d };
+const hashOriginLabel: Record<string, string> = {
+  official: 'Published by the official source',
+  'computed-by-us': 'Computed by The Anchor Index from the official download',
+  'not-provided': 'Not provided by the official source',
+};
+---
+
+<Base title={d.title} description={d.summary}>
+  <div class="meta">
+    <span class="tier">{d.tier}</span>
+    {KIND_LABEL[kind as EntryKind]} · Event {fmtDate(d.event_date)} ·
+    Indexed {fmtDate(d.published_at)} · Last verified {fmtDate(d.last_verified_at)} ·
+    Score {scoreTotal(entryLike as never)}/10
+  </div>
+  <h2>{d.title}</h2>
+  <p class="lede">{d.summary}</p>
+
+  <h3>Why it matters</h3>
+  <p>{d.why_it_matters}</p>
+
+  <h3>Impact</h3>
+  <p>{d.impact}</p>
+
+  <Content />
+
+  {d.artifacts.length > 0 && (
+    <>
+      <h3>Artifacts &amp; hashes</h3>
+      <table>
+        <thead><tr><th>File</th><th>SHA-256</th><th>Hash origin</th></tr></thead>
+        <tbody>
+          {d.artifacts.map((a) => (
+            <tr>
+              <td>{a.filename}{a.version ? ` (${a.version})` : ''}</td>
+              <td>{a.sha256 ? <span class="hash">{a.sha256}</span> : <span class="muted">—</span>}</td>
+              <td>{hashOriginLabel[a.hash_origin]}{a.computed_at ? ` · ${fmtDate(a.computed_at)}` : ''}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  )}
+
+  <h3>Score</h3>
+  <table>
+    <tbody>
+      <tr><td>Impact</td><td>{d.score.impact}/2</td></tr>
+      <tr><td>Irreversibility</td><td>{d.score.irreversibility}/2</td></tr>
+      <tr><td>Longevity</td><td>{d.score.longevity}/2</td></tr>
+      <tr><td>Verifiability</td><td>{d.score.verifiability}/2</td></tr>
+      <tr><td>Scarcity</td><td>{d.score.scarcity}/2</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Sources</h3>
+  <ul>
+    {d.sources.map((s) => (
+      <li>
+        <a href={s.url} rel="noopener">{s.name}</a>
+        <span class="muted"> · {s.kind} · retrieved {fmtDate(s.retrieved_at)}</span>
+      </li>
+    ))}
+  </ul>
+
+  {d.corrections.length > 0 && (
+    <>
+      <h3>Corrections</h3>
+      <ul>
+        {d.corrections.map((c) => (
+          <li><strong>{fmtDate(c.date)}:</strong> {c.note}</li>
+        ))}
+      </ul>
+    </>
+  )}
+</Base>
