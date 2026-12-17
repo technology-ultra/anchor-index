@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import EntryCard from '../components/EntryCard.astro';
+import { getAllEntries } from '../lib/entries';
+
+const entries = await getAllEntries();
+const latest = entries.slice(0, 12);
+---
+
+<Base title="Home">
+  <p class="lede">
+    Most information is noise. This index keeps only what is worth trusting and
+    worth keeping: the security events that changed something, the software and
+    projects that matter, and the AI models you can actually verify — each with
+    its sources, its reasoning, and, where it applies, its hash.
+  </p>
+  <div class="callout">
+    <strong>How to read this site.</strong> Every entry passed a public
+    <a href="/standards/">inclusion standard</a> and carries a score you can
+    inspect. Hashes state whether they were published by the official source,
+    computed by us, or not provided at all. When we are wrong, the correction
+    is recorded on the entry itself.
+  </div>
+
+  <h2>Latest entries</h2>
+  {latest.length === 0 ? (
+    <div class="empty">
+      The first curated entries are being prepared and verified. Nothing is
+      published here until it meets the standard.
+    </div>
+  ) : (
+    latest.map((entry) => <EntryCard entry={entry} />)
+  )}
+
+  <h2>Browse</h2>
+  <p>
+    <a href="/security/">Security events</a> ·
+    <a href="/software/">Software &amp; projects</a> ·
+    <a href="/models/">AI models</a> ·
+    <a href="/timeline/">Timeline</a>
+  </p>
+</Base>
