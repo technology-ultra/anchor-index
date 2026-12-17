@@ -1,0 +1,92 @@
+:root {
+  --paper: #faf8f3;
+  --ink: #1a1d24;
+  --muted: #5b6068;
+  --line: #ddd6c7;
+  --accent: #8a5a12;
+  --accent-ink: #6e470d;
+  --card: #ffffff;
+  --code-bg: #f0ece1;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #14161b;
+    --ink: #ece8dd;
+    --muted: #a3a8b3;
+    --line: #33363f;
+    --accent: #d9a441;
+    --accent-ink: #e8bc66;
+    --card: #1c1f26;
+    --code-bg: #23262f;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1.65;
+}
+a { color: var(--accent-ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+header.site {
+  border-bottom: 3px double var(--line);
+  padding: 28px 0 18px;
+  text-align: center;
+}
+header.site .kicker {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  font-size: 11px; color: var(--muted);
+}
+header.site h1 { margin: 6px 0 2px; font-size: clamp(30px, 6vw, 44px); font-weight: 700; }
+header.site h1 a { color: var(--ink); text-decoration: none; }
+header.site .tagline { color: var(--muted); font-style: italic; margin: 0 0 14px; }
+nav.main {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase;
+  display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: center;
+}
+nav.main a { color: var(--ink); text-decoration: none; }
+nav.main a:hover { color: var(--accent-ink); text-decoration: underline; }
+main { padding: 34px 0 60px; }
+h2 { font-size: 26px; margin: 1.4em 0 0.5em; }
+h3 { font-size: 20px; margin: 1.3em 0 0.4em; }
+.lede { font-size: 19px; }
+.muted { color: var(--muted); }
+.entry-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  padding: 18px 20px; margin: 16px 0;
+}
+.entry-card h3 { margin: 4px 0 6px; }
+.entry-card h3 a { color: var(--ink); text-decoration: none; }
+.entry-card h3 a:hover { text-decoration: underline; }
+.meta {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted);
+}
+.tier {
+  display: inline-block; border: 1px solid var(--accent); color: var(--accent-ink);
+  padding: 0 7px; border-radius: 999px; font-weight: 700;
+}
+code, .hash {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.86em; background: var(--code-bg); padding: 1px 5px; border-radius: 3px;
+  word-break: break-all;
+}
+table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 15px; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+.callout { border: 1px solid var(--line); background: var(--card); padding: 16px 20px; margin: 20px 0; }
+.empty {
+  border: 1px dashed var(--line); padding: 28px 20px; text-align: center; color: var(--muted);
+  font-style: italic; margin: 20px 0;
+}
+footer.site {
+  border-top: 3px double var(--line); padding: 22px 0 40px;
+  font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px; color: var(--muted);
+  text-align: center;
+}
+footer.site a { color: var(--muted); }
