@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import EntryCard from '../../components/EntryCard.astro';
+import { getEntriesByKind } from '../../lib/entries';
+const entries = await getEntriesByKind('models');
+---
+
+<Base title="AI Models" description="AI models with verifiable identity: official model card, license, revision, and weight file hashes.">
+  <h2>AI models</h2>
+  <p class="lede">Models you can identify precisely — official card, license, revision, and the hashes of the weight files themselves.</p>
+  {entries.length === 0 ? <div class="empty">No entries published yet. The first entries are being verified.</div> : entries.map((e) => <EntryCard entry={e} />)}
+</Base>
