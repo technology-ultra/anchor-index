@@ -7,6 +7,7 @@ interface Props {
 }
 const { title, description = 'High-signal public information, preserved with proof. Curated security events, software, and AI models — with sources and hashes.' } = Astro.props;
 const pageTitle = title === 'Home' ? 'The Anchor Index — Public Information Digest' : `${title} · The Anchor Index`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -16,6 +17,15 @@ const pageTitle = title === 'Home' ? 'The Anchor Index — Public Information Di
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The Anchor Index" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title="The Anchor Index" href="/rss.xml" />
   </head>
