@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Developer"
+  description="werbo (technology-ultra on GitHub) builds The Anchor Index: a personal, non-commercial, open-source software project for verifiable public information."
+>
+  <h2>Developer</h2>
+  <p class="lede">
+    Hi, I&rsquo;m werbo — on GitHub as
+    <a href="https://github.com/technology-ultra">technology-ultra</a>. I build
+    small software tools for keeping public information verifiable, and this
+    site is my main project.
+  </p>
+  <p>
+    The Anchor Index is a <strong>personal, non-commercial, open-source
+    software project</strong>. There are no ads, no paywall, no accounts, and
+    nothing for sale. I build and maintain it with AI assistance; every entry
+    is checked against its official source before it goes live, and the full
+    source code and content history are public on GitHub.
+  </p>
+
+  <h2>Projects</h2>
+  <div class="entry-card">
+    <div class="meta">Open source · Personal project · Since December 2026</div>
+    <h3><a href="/">The Anchor Index</a></h3>
+    <p>
+      A static-first index of high-signal security events, software releases,
+      and open-weight AI models. Each entry carries its sources, an inclusion
+      score against a <a href="/standards/">public standard</a>, and — where a
+      hash actually proves something — the SHA-256 of the artifact, labelled
+      with where that hash came from.
+    </p>
+    <p>
+      <strong>Stack:</strong> Astro and TypeScript, Markdown content
+      collections validated by a Zod schema at build time, Pagefind for
+      static search, RSS, a JSON <a href="/manifest.json">manifest</a>, and an
+      <a href="/llms.txt">llms.txt</a> index. Deployed as a static site on
+      Railway; DNS and email routing on Cloudflare. No database, no server,
+      no user accounts.
+    </p>
+    <p>
+      <a href="https://github.com/technology-ultra/anchor-index">Source code on GitHub</a> ·
+      <a href="https://github.com/technology-ultra/anchor-index/issues">Issues and corrections</a>
+    </p>
+  </div>
+
+  <h2>Engineering notes</h2>
+  <ul>
+    <li>
+      <strong>Static-first on purpose.</strong> Plain generated HTML cannot go
+      down because a database quota ran out, and the whole site can move to
+      any static host — or be rebuilt from a preservation snapshot — if a
+      free provider changes its terms.
+    </li>
+    <li>
+      <strong>Content is code-reviewed data.</strong> Every entry is a
+      Markdown file in Git. The build fails if a required field is missing or
+      a hash is malformed, so a broken entry cannot silently publish.
+    </li>
+    <li>
+      <strong>Hashes with provenance.</strong> Software releases and model
+      weights list per-file SHA-256 values, each marked as published by the
+      official source, computed by us, or not provided. Security events link
+      to CVE / CISA KEV anchors instead of a decorative hash of a news
+      article.
+    </li>
+    <li>
+      <strong>Automation with a hard bar.</strong> Scheduled curation scans
+      official feeds (for example CISA KEV and model release pages), but only
+      entries scoring 8/10 or higher against the public standard are
+      published — and a weekly job re-checks every external source link so
+      dead references get fixed or flagged.
+    </li>
+    <li>
+      <strong>Corrections are public.</strong> Errors are recorded on the
+      entry itself, never silently edited away. See the
+      <a href="/corrections/">corrections policy</a>.
+    </li>
+  </ul>
+
+  <h2>Development log</h2>
+  <ul>
+    <li><strong>2026-12-17</strong> — First version launched: Astro static site, schema-validated content collections, seed entries for CISA KEV, DeepSeek, and Linux LTS end-of-life.</li>
+    <li><strong>2026-12-18</strong> — Second curated batch; twice-weekly curation schedule with an S-tier-only publishing rule.</li>
+    <li><strong>2026-12-19</strong> — Contact email live via Cloudflare Email Routing (<a href="mailto:contact@publicinfo.dpdns.org">contact@publicinfo.dpdns.org</a>), with SPF and DMARC records.</li>
+    <li><strong>2026-12-20</strong> — Canonical URLs, Open Graph / Twitter cards, IndexNow key file, and the first offline preservation snapshot with per-file SHA-256 checksums.</li>
+    <li><strong>2026-12-21</strong> — First fully automated curation run published; weekly source-link and site-health check added.</li>
+    <li><strong>2026-12-24</strong> — Open Graph image and llms.txt index so other tools can read the catalogue.</li>
+  </ul>
+
+  <h2>Contact</h2>
+  <p>
+    GitHub: <a href="https://github.com/technology-ultra">github.com/technology-ultra</a><br />
+    Email: <a href="mailto:contact@publicinfo.dpdns.org">contact@publicinfo.dpdns.org</a><br />
+    Corrections to entries: <a href="mailto:corrections@publicinfo.dpdns.org">corrections@publicinfo.dpdns.org</a>
+    or a GitHub issue on the repository.
+  </p>
+</Base>

@@ -8,6 +8,18 @@ and, where it applies, the SHA-256 hash of the artifact itself.
 
 Live site: https://publicinfo.dpdns.org
 
+## Maintainer and purpose
+
+The Anchor Index is a personal, non-commercial, open-source software project
+by werbo, who develops on GitHub as
+[technology-ultra](https://github.com/technology-ultra). It is built and
+maintained with AI assistance; entries are checked against their official
+sources before publishing. There are no ads, no paywall, no accounts, and
+nothing for sale.
+
+The site's [developer page](https://publicinfo.dpdns.org/developer/) covers
+the maintainer, the stack, engineering notes, and a dated development log.
+
 ## Design decisions
 
 - **Static-first.** Astro generates plain HTML. No server, no database, no
@@ -54,3 +66,9 @@ approves every entry.
 Deployed as a static website on Railway from this repository; pushes to the
 main branch redeploy automatically. The custom domain is configured in
 Railway (CNAME + TXT verification records in Cloudflare DNS).
+
+## Contact
+
+- Email: contact@publicinfo.dpdns.org
+- Corrections: corrections@publicinfo.dpdns.org
+- GitHub: https://github.com/technology-ultra
