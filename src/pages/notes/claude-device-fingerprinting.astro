@@ -1,0 +1,86 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+
+<Base
+  title="Claude Desktop's hidden device-fingerprinting module"
+  description="What the Umber Finch teardown found, what Anthropic admitted, and what remains unproven — with sources."
+>
+  <h2>Claude Desktop's hidden device-fingerprinting module</h2>
+  <p class="meta">2026-12-30 · by werbo, founder of The Anchor Index · Short version on <a href="https://x.com/smartprosss">X @smartprosss</a></p>
+
+  <p class="lede">
+    In late December 2026, a researcher reverse-engineered the Claude Desktop
+    app after an account ban and found an undisclosed, encrypted module
+    internally named "Umber Finch". Anthropic acknowledged the test,
+    apologized, and removed the module in a new release. A follow-up teardown
+    then found related code still present. Here is what is established, what
+    the company admitted, and what is still unproven.
+  </p>
+
+  <h3>What the teardown found</h3>
+  <p>
+    Decrypted and run offline, the module issued 153 system queries producing
+    a report of 136 fields, covering:
+  </p>
+  <ul>
+    <li><strong>Proxy and network environment</strong> — system proxy settings, listening TCP ports, network IPs, DNS configuration, hosts-file modifications, proxy tools, RDP/SSH configuration, language, region, timezone. Notably, anything listening on port 7890 could be tagged as Clash even if it was not Clash.</li>
+    <li><strong>Hardware fingerprint</strong> — CPU model and cores, GPU model and driver, motherboard/BIOS/firmware, memory and disk capacity, display parameters, audio devices, the Windows MachineGuid, and TPM public keys.</li>
+    <li><strong>Windows licensing state</strong> — install date, build number, product ID, activation and KMS status, developer mode, Insider enrollment, current username and user directory path.</li>
+    <li><strong>Virtualization</strong> — VMware, VirtualBox, QEMU, Parallels, Xen, AWS, GCE and Azure environment markers, plus remote-desktop use.</li>
+    <li><strong>Security posture</strong> — Defender and tamper protection, third-party security software, BitLocker, Secure Boot, TPM state, root-certificate anomalies.</li>
+    <li><strong>Presence signals</strong> — uptime, power state, idle time, screen lock, admin rights, and counts (not content) of keyboard/mouse activity inside the Claude window over five-second windows.</li>
+    <li><strong>Anti-analysis checks</strong> — loaded DLLs, launch parameters, environment variables, developer-tool and debugger/sandbox markers.</li>
+  </ul>
+  <p>
+    The module was stored encrypted and unlocked with a temporary key issued
+    by Anthropic's servers.
+  </p>
+
+  <h3>What Anthropic admitted</h3>
+  <p>
+    Anthropic said the test ran from December 15 to 27, 2026, on fewer than
+    10% of accounts, aimed at account-farm and account-resale abuse. The
+    company acknowledged collecting signals such as hardware serial numbers
+    and VPN status, said the code's scope was broader than intended,
+    apologized, stated that chat content was not read, and said the test was
+    stopped, the module removed in version 20.3155.2 on Windows and macOS,
+    and collected data deleted.
+  </p>
+
+  <h3>What the follow-up teardown found</h3>
+  <p>
+    Comparing 20.3155.2 against the previous build, the 255 KB encrypted
+    module, its JS loader and the remote switch were indeed gone. But the
+    macOS native module still contained four low-level functions — reading
+    the Mac hardware UUID, listing listening TCP ports, measuring time since
+    last keyboard/mouse input, and getting or creating a hardware key — and
+    both Windows and macOS builds still contained a separate web-session
+    reporting path calling the same <code>device_check_token</code> endpoint.
+  </p>
+
+  <h3>What is still unproven</h3>
+  <p>
+    How much of the 136-field report was actually uploaded, how long it was
+    retained before the stated deletion, and which signals fed ban decisions
+    have not been independently established. Capability is documented;
+    exfiltration volume is not.
+  </p>
+
+  <h3>Our take</h3>
+  <p>
+    Fighting account farms is legitimate. Doing it with an undisclosed,
+    encrypted, remotely-unlocked module that inventories a user's machine —
+    including whether their Windows is genuine — is not. The removal was
+    fast once exposed, which is good; that it took a ban and a reverse
+    engineer to expose it is the problem. "Collect first, explain later"
+    should not be the default for tools people pay $200 a month for.
+  </p>
+
+  <h3>Sources</h3>
+  <ul>
+    <li>Original teardown summary: <a href="https://x.com/jackluos3lpo/status/2137570447982203332">@jackluos3lpo on X</a></li>
+    <li>Follow-up build comparison: <a href="https://x.com/0xjackkk/status/2137583623075496270">@0xjackkk on X</a></li>
+    <li>Anthropic's admitted scope and apology, as reported: <a href="https://cyberinsider.com/anthropic-removes-claude-desktop-device-fingerprinting/">CyberInsider</a></li>
+  </ul>
+</Base>
