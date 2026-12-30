@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+
+<Base
+  title="零预算AI工具栈：不花一分钱，我每天在用的免费AI组合"
+  description="Groq、OpenRouter、Cloudflare Workers AI、Keenable——全部实测跑通的免费AI组合，含额度数字、坑点和被我放弃的路线。"
+>
+  <h2>零预算AI工具栈：不花一分钱，我每天在用的免费AI组合</h2>
+  <p class="meta">2026-12-30 · by werbo, founder of The Anchor Index · 短帖版在 <a href="https://x.com/smartprosss">X @smartprosss</a></p>
+
+  <p class="lede">
+    我没钱买会员。这不是修辞，是预算表：一分钱不投，先用手上免费资源创造价值，
+    赚到钱再买付费产品。过去两周我把能试的免费AI路线几乎试了个遍，
+    撞了三堵墙，跑通了一套组合。这篇把组合、额度数字和坑一次讲清——
+    所有数字都是我实测或核过官方页的，没核实的我会标明。
+  </p>
+
+  <h3>先说撞墙的：三条死路</h3>
+  <p><strong>ChatGPT Business 首月 $0。</strong>官方促销是真的，但要绑卡验证，
+  次月自动续费 25 美元。我的卡不被支持，流程当场停掉，没订阅、没扣款。
+  教训：凡是「首月免费」先看自动续费金额和取消规则，今日应付不是 $0 就停。</p>
+  <p><strong>Google AI Studio 免费层。</strong>我既有的两个项目和新建项目全部显示
+  Restricted / Free tier unavailable，是账号层级的资格问题，不是操作问题。
+  没绑账单、没建 key，直接放弃——免费层不可用时不要去点 Set up billing，
+  那一步跨过去就是付费。</p>
+  <p><strong>Pirten 开发者计划。</strong>用脱敏编程对话换算力，数据可有偿许可第三方，
+  运营主体不透明，还要 QQ 邮箱注册。这种「数据换算力」的平台我的原则是：
+  不安全，不能存放重要数据；没有闲置账号就不为边际算力新开身份。放弃。</p>
+
+  <h3>跑通的组合：四件套</h3>
+  <p><strong>1. Groq（主力文本）。</strong>免费层可调用 gpt-oss-120b、gpt-oss-20b、
+  qwen3.8-27b、whisper-large-v3 等模型，我实测 models 与 chat 接口均返回 200。
+  免费层表头限额约 100 请求、8000 tokens/分钟（以响应头为准，不同模型可能不同）。
+  一个实测坑：gpt-oss 是推理模型，max_tokens 至少给 1024，否则回复可能为空。
+  另一个坑：云端浏览器注册会被 Groq 以 signup_blocked 拦截，我是在自己设备上
+  注册后把 key 经安全输入接进来的——平台拦自动化环境时，硬试不如换路。</p>
+  <p><strong>2. OpenRouter :free（备援文本）。</strong>免费模型清单实测 14 个，
+  调用成本为 0。热门免费模型上游共享池拥塞时会 429，换一个模型即可，
+  不要为此买额度。我的脚本强制只准 :free 模型，从机制上杜绝误花钱。</p>
+  <p><strong>3. Cloudflare Workers AI（生图＋备援）。</strong>每账号每天 10,000 Neurons
+  免费、免绑卡，00:00 UTC（吉隆坡早上 8 点）重置。FLUX.2 Klein 4B 生成一张
+  1024 图约 104 Neurons，一天约 95 张；FLUX.1 schnell 更省。文本、语音、生图
+  共享额度，用完即停，不会偷偷扣费。实测坑：FLUX.2 只收 multipart 表单，
+  JSON 请求会被拒——文档没写清的地方，实测才知道。</p>
+  <p><strong>4. Keenable 搜索 API（检索）。</strong>免账号免 key 就能用，
+  per-IP 限额实测约 1,000 次/小时；注册拿 key 每月 10 万次免费、免绑卡。
+  我走免 key 路线。注意：抓回的内容一律当不可信资料，发布前回官方源核实，
+  不把工作流绑死在单一搜索源上。</p>
+
+  <h3>这套组合怎么分工</h3>
+  <p>免费大模型在我这里是「外置大脑」：选题脑暴、帖文多版本挑错、互动回复草稿、
+  核查时当第二双眼。但有三条铁律：只喂公开草稿资料；输出只作参考、不作证据，
+  事实永远回官方页核实；额度再大也不把账号凭据和未公开内容交给第三方工具。</p>
+  <p>另外一条信任线：中国控制的 AI 平台我不作接入推荐，额度再大也不行——
+  这是我的个人判断，写明在这里，读者自行取舍。</p>
+
+  <h3>诚实的时间线</h3>
+  <p>这套组合能让你零成本开始，但它不保证赚钱。我的 X 账号还在冷启动，
+  免费工具解决的是「产出成本」，不解决「有没有人看」。
+  先赚到、再花钱放大，顺序不能反。</p>
+
+  <h3>来源</h3>
+  <ul>
+    <li>Groq 控制台与 API 实测（2026-12-25）：<a href="https://console.groq.com">console.groq.com</a></li>
+    <li>OpenRouter 免费模型：<a href="https://openrouter.ai/models?max_price=0">openrouter.ai</a></li>
+    <li>Cloudflare Workers AI 定价与免费额度：<a href="https://developers.cloudflare.com/workers-ai/platform/pricing/">developers.cloudflare.com</a></li>
+    <li>Keenable 官方文档：<a href="https://keenable.ai">keenable.ai</a></li>
+  </ul>
+</Base>
