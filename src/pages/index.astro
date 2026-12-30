@@ -35,6 +35,7 @@ const latest = entries.slice(0, 12);
   </div>
 
   <h2>Latest entries</h2>
+  <p class="meta">Last curated: {entries[0] ? entries[0].data.published_at.toISOString().slice(0,10) : ''} · Curated every Monday and Thursday; only S-tier entries are published.</p>
   {latest.length === 0 ? (
     <div class="empty">
       The first curated entries are being prepared and verified. Nothing is
