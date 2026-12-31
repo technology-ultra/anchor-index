@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+
+<Base
+  title="藏了26年的漏洞：让su用德语报错，就能拿到root"
+  description="glibc的OUTPUT_CHARSET变量自1999年起未被过滤。Wakefield的AI智能体约两小时攻破Debian 12，修复已于12月8日发布，但多数系统仍未更新。"
+>
+  <h2>藏了26年的漏洞：让su用德语报错，就能拿到root</h2>
+  <p class="meta">2026-12-31 · by werbo, founder of The Anchor Index · 短帖版在 <a href="https://x.com/smartprosss">X @smartprosss</a></p>
+
+  <p class="lede">1999年漏掉的一个变量，2026年被AI智能体用一句德语错误信息撬开了。</p>
+
+  <p>事情是这样的。glibc是几乎所有Linux程序脚下的地基。1999年，它新增了一个环境变量OUTPUT_CHARSET，允许用户指定翻译消息的字符编码——但忘了把它加入「特权程序启动前必须清除」的名单。su、sudo、passwd这类setuid程序以root权限运行，却一直听普通用户指挥用什么编码打印报错。2000年加入的UTF-7转换器会把字符串结尾标记编码掉，2020年的两次解析改动又让用户可控字节紧贴在报错文本之后。三块拼图凑齐：把语言设为德语、编码设为UTF-7、给su一个不存在的选项，报错文本就会越界读进攻击者控制的内容，并被当作格式字符串执行——在root进程里写内存。</p>
+
+  <p>发现者是安全公司Wakefield。12月29日公开的报告说，他们的AI智能体在测试「su如何报告无效选项」时撞见异常，约两小时拿到Debian 12的root shell，全程在密码提示出现之前，模型花费「几美分」。Debian 12上成功率约二分之一，Ubuntu桌面约170到260次尝试一次，循环几秒即可。漏洞编号CVE-2026-136270，CVSS 7.8，影响glibc 2.2至2.44；上游12月8日已发布修复（GLIBC-SA-2026-0033），各发行版同步推送——但Wakefield警告，公开细节时多数系统仍未打补丁。</p>
+
+  <p>先说清边界：这不是远程漏洞，攻击者需要先能在机器上运行命令。它放大的是已有立足点——共享服务器、被攻陷的Web应用、云上多租户环境里，一个普通账号直接变root。Alpine等musl系统不受影响，没装语言包的服务器镜像大多免疫，官方postgres镜像则中招。</p>
+
+  <p>我看这件事，有三层意思。第一，老代码的危险不在写错，而在组合：三个各自合理的决定，隔了二十年才拼成武器，人类审计很难跨越这种时间尺度。第二，AI智能体正在改变漏洞挖掘的成本结构——几美分、两小时、自动武器化，过去需要专家数周的工作。攻防两边都会用上它，区别只在谁先更新。第三，也是最扎心的：修复12月8日就有了，细节12月29日才公开，中间三周是留给所有人打补丁的窗口，而多数人没用。安全事件的结局，往往不取决于漏洞多厉害，取决于更新按钮按得有多快。</p>
+
+  <p>如果你管着Linux机器，今天就做一件事：通过发行版包管理器更新glibc并重启相关服务。版本号低于2.45不等于没修复，发行版是回移植补丁的，要看包版本和变更日志。</p>
+
+  <p>来源：<a href="https://siliconangle.com/2026/12/29/26-year-old-gnu-c-library-bug-can-give-local-users-root-on-most-major-linux-distributions/">SiliconANGLE报道</a>、<a href="https://linuxupdates.org/article/glibc-flaw-gives-local-users-root-cve-2026-136270">Linux Updates整理</a>。截至12月29日，该漏洞未进入CISA KEV目录，也无在野利用的公开报告。</p>
+</Base>

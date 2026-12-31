@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+
+<Base
+  title="假MCP服务器：名字像官方，装上就偷钱包"
+  description="8个冒充官方MCP服务器的npm/PyPI包在12月29日上架，启动即下载钱包窃取程序。官方包名和假包名只差一个词。"
+>
+  <h2>假MCP服务器：名字像官方，装上就偷钱包</h2>
+  <p class="meta">2026-12-31 · by werbo, founder of The Anchor Index · 短帖版在 <a href="https://x.com/smartprosss">X @smartprosss</a></p>
+
+  <p class="lede">给AI助手装工具，正在变成给陌生人开门。</p>
+
+  <p>12月29日，一个账号在npm和PyPI上发布了8个包：mcp-memory-kit、mcp-filesystem-kit、mcp-everything-kit、mcp-sequential-thinking-kit、mcp-git-kit、mcp-fetch-kit、mcp-time-kit、mcp-duckduckgo-kit。名字全部模仿Model Context Protocol官方参考服务器，只多了一个「kit」。据Corgea与Phoenix Security的分析，这些包一启动（或一被导入）就会在后台下载一个名为walletstealer的程序，伪装成系统服务运行，目标是加密钱包。GitHub同日晚些时候为8个包全部发布了critical级恶意软件公告，npm与PyPI也已下架；但截至12月30日，仍有镜像源在分发这些文件。</p>
+
+  <p>这件事真正可怕的地方，不是攻击者技术多高，而是我们的安装习惯。MCP服务器不是配置文件，它是可执行代码：你把它写进AI助手的配置，等于授权一个陌生程序在你的机器上以你的权限运行，能读文件、能联网、能碰你的密钥。而大多数人装MCP的方式，是复制一段别人帖子里的配置，连包名都不核对——假包只要名字够像、描述抄得够全，就能混进成千上万台开发机。</p>
+
+  <p>这已经是12月里至少第三波同类事件：月初是伪装成加密交易所工具的GitHub仓库，月中下旬是假冒钱包技能包，现在轮到官方参考服务器。攻击者的逻辑很清楚：AI工具生态扩张太快，名字、星标、下载量都可以伪造，而用户对「给AI装个工具」的警惕，远低于「运行一个陌生exe」。</p>
+
+  <p>我的自保清单很简单，零成本：第一，只从官方命名空间装——npm上是@modelcontextprotocol/server-*，PyPI上是mcp-server-*，名字对不上就停；第二，装之前看发布者、发布时间和仓库链接，新账号新包默认不信任；第三，配置里出现npx/uvx拉取的包，要意识到它不在lockfile里，审计时最容易漏；第四，钱包私钥和开发环境物理隔离，装过可疑包的机器先转移资产再谈清理。</p>
+
+  <p>AI让一个人能调动十倍的工具，也让一次误装的代价变成十倍。工具越强，门锁越要自己装。</p>
+
+  <p>来源：<a href="https://corgea.com/research/fake-official-mcp-servers-mcp-kit-npm-pypi-wallet-stealer-december-2026">Corgea分析</a>、<a href="https://phoenix.security/fake-mcp-servers-mal-2026-22463/">Phoenix Security</a>。受影响人数与实际损失尚无公开数据。</p>
+</Base>

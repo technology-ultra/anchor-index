@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+
+<Base
+  title="假期修补窗口：CISA在圣诞周连加15个已被利用的漏洞"
+  description="12月28至30日，CISA的KEV目录新增15个确认在野利用的漏洞，联邦机构修补截止日落在12月31日到1月2日。攻击者不放假，防御方的值班表就是防线。"
+>
+  <h2>假期修补窗口：CISA在圣诞周连加15个已被利用的漏洞</h2>
+  <p class="meta">2026-12-31 · by werbo, founder of The Anchor Index · 短帖版在 <a href="https://x.com/smartprosss">X @smartprosss</a></p>
+
+  <p class="lede">圣诞周，攻击者在加班，CISA也在加班。</p>
+
+  <p>12月28日，CISA往已知被利用漏洞目录（KEV）加了3个：Movable Type代码注入（CVSS 9.3）、SonicWall SMA 1000认证绕过（9.8）、Rocket终端仿真器缺失认证。29日再加4个：两个GLPI问题、Carel boss控制器可预测凭据（9.3）、Nu.Validator远程命令执行（9.8）——后者12月19日已被用来攻击W3C。30日又加8个：四个PaperCut打印管理、三个Trellix HX、一个VMware vCenter命令注入。三天15个，全部是「已有在野利用证据」，不是理论风险。联邦民事机构的修补截止日被压到12月31日、1月1日和1月2日——正好跨年。</p>
+
+  <p>KEV目录的价值在于它只收录「正在被打」的漏洞，相当于一份按真实威胁排序的修补清单。对普通团队，它的用法很直接：每周扫一遍自己有没有清单上的产品，有就插队修，其余按常规节奏。年末这一波的名单有个共同点：中招的全是边缘和基础设施设备——VPN网关、打印服务器、虚拟化管理、工业控制器。这些东西平时没人看，补丁节奏最慢，又恰好是攻击者进入内网的跳板。</p>
+
+  <p>假期是防御最薄弱的时候：值班人少、审批慢、供应商支持也放假。攻击者当然知道。把修补截止日定在跨年夜，看似不近人情，其实是把现实写进了制度：漏洞的利用窗口不看日历。</p>
+
+  <p>如果你手上有服务器或公司网络，这个跨年假期值得花十分钟：对照KEV清单查一遍SonicWall、PaperCut、VMware vCenter、GLPI、Movable Type，有中招的先隔离或打补丁，再去倒数。The Anchor Index已把这三批条目逐条收录，附CVE编号和官方链接。</p>
+
+  <p>来源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog">CISA 12月30日公告</a>、<a href="https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/">SecurityWeek对12月28/29日两批的报道</a>。</p>
+</Base>
