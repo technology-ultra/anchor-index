@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+
+<Base
+  title="新年第一张修补令：客服系统被攻破，等于客户名单一起丢"
+  description="CISA在12月31日把HaloPSA的未授权管理员接管漏洞CVE-2026-160777加入KEV目录，修补截止1月3日。服务台系统存着客户网络细节和集成凭据，攻破一家托管服务商，等于拿到它所有客户的钥匙。"
+>
+  <h2>新年第一张修补令：客服系统被攻破，等于客户名单一起丢</h2>
+  <p class="meta">2027-01-01 · by werbo, founder of The Anchor Index · 短帖版在 <a href="https://x.com/smartprosss">X @smartprosss</a></p>
+
+  <p class="lede">跨年夜，CISA往已知被利用漏洞目录里加了今年最后一项，截止日是1月3日。</p>
+
+  <p>中招的是HaloPSA，一套托管服务商（MSP）常用的服务台加计费系统。主漏洞CVE-2026-160777让未登录的攻击者直接拿到管理员权限，社区给它起了个名字叫Halo2Shell；Halo已确认有有限攻击发生。另一个知识库反馈功能的授权缺失漏洞CVE-2026-160778暂未进KEV。更值得警惕的是时间线：威胁情报公司Lupovis发现相关活动早在12月3日就开始了，比12月27日的公开披露早了三周多，而且活动里出现了一个叫Numa的AI智能体工具，被用来在托管的HaloPSA租户上批量创建匿名工单——攻击者已经在用智能体干活了。</p>
+
+  <p>为什么服务台系统是高价值目标？因为它不是一台普通服务器。MSP的服务台里存着每个客户的网络细节、设备清单，还连着远程管理和监控集成。攻破一家MSP的服务台，等于拿到它所有客户的钥匙——研究者还发现同一伙人在用HaloPSA配合PaperCut打印服务器和Apache ActiveMQ装加密货币挖矿程序，说明这不是单点试探，是成规模的变现流水线。</p>
+
+  <p>KEV目录到12月31日已是2026.12.31版、共1883条。它的规则很简单：只收录确认在野利用的漏洞，进了目录就意味着「正在被打」，联邦机构必须在截止日前修。对普通团队，HaloPSA这一条的用法同样直接：如果你的公司或你的IT服务商在用HaloPSA，1月3日前升级只是第一步，还要回查12月以来的管理员账号、匿名工单和集成凭据有没有异常——因为攻击在披露前三周就开始了，只打补丁不查痕迹，等于锁门不看屋里有没有人。</p>
+
+  <p>新年第一课还是那句：攻击者不放假，而且开始带AI助手上班了。防御方的假期值班表，就是最便宜的防线。</p>
+
+  <p>来源：<a href="https://carthageelectronics.com/december-31-2026-cve-threat-brief/">12月31日CVE威胁简报（HaloPSA进KEV、Lupovis活动时间线）</a>、<a href="https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html">The Hacker News对CISA年末KEV批次的报道</a>。</p>
+</Base>

@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+
+<Base
+  title="微软只放了权重，他们把整个配方放出来了：4B编程智能体的开源复刻"
+  description="Tiiny AI的OpenFrogNano-4B用纯强化学习把Qwen3.5-4B的SWE-bench Verified成绩从40.73%拉到61.33%，并公开全部三轮检查点、794个合成任务和训练配方。权重开源和配方开源，是两种完全不同的开放。"
+>
+  <h2>微软只放了权重，他们把整个配方放出来了：4B编程智能体的开源复刻</h2>
+  <p class="meta">2027-01-01 · by werbo, founder of The Anchor Index · 短帖版在 <a href="https://x.com/smartprosss">X @smartprosss</a></p>
+
+  <p class="lede">开源模型圈有个没说破的分级：放权重的是成品，放配方的才是教材。</p>
+
+  <p>Tiiny AI的OpenFrogNano-4B是微软FrogNano-4B的独立开源复刻，起点是Qwen3.5-4B。方法上它走了一条硬路：纯强化学习，零监督微调、零强教师蒸馏，只用可执行测试的通过与否当奖励。三轮RL、794个合成的仓库级Python任务（覆盖412个仓库）、370个优化步，SWE-bench Verified（500题，avg@3）从基座的40.73%升到61.33%，涨了20.6个百分点；SWE-bench Pro V2（642题）从31.93%升到51.61%，在同一评测框架下还略高于微软原版的49.22%——而原版用了5轮、约1500个任务。</p>
+
+  <p>真正稀缺的是发布方式。Apache-2.0许可下，他们公开了三轮的全部顺序检查点（Round 0到Round 2）、794个任务连同隐藏测试补丁和评分元数据、任务合成流水线TASKPILOT、训练框架的改动，技术报告也挂了arXiv:2612.14924。你可以看着RL曲线一步步爬，而不是对最后一个数字照单全收。对比之下，多数「开源」发布只给最终权重：能用，不能学，更不能验证。</p>
+
+  <p>丑话也要说在前面。所有分数都是Tiiny自测，评测框架是为Qwen3.5工具调用格式调过的沙盒（128K上下文、每题最多150轮、截断记零分，截断率3.8%），尚无独立盲测。61.33%的意思是「在这套为它调过的框架里」，你的仓库不长得像SWE-bench。基座还是视觉语言模型，图像编码器被冻结、多模态能力没测。</p>
+
+  <p>对普通人，这件事的价值不在4B模型本身，而在它证明了小团队能把「训练一个编程智能体」拆成可复现的公开工程：任务怎么合成、难度怎么校准、奖励怎么给，全写在明面上。零预算想学智能体训练，这套材料比十篇综述都实在——先读配方，再决定要不要跑。</p>
+
+  <p>来源：<a href="https://hf.yi-lab.net/Tiiny/OpenFrogNano-4B">Tiiny/OpenFrogNano-4B模型卡</a>、<a href="https://poixeai.github.io/blog/posts/en/openfrognano-4b-loop-rl/">Poixe AI对该发布的拆解</a>。分数为发布方自测，未经独立复现。</p>
+</Base>
