@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="打开一个文本文件就能执行命令：Vim的modeline漏洞" description="Vim终端版CVE-2026-160591：特制文本文件打开即以用户权限执行命令，CVSS 8.5，9.2.1608修复、9.2.1611含全部六个修复。">
+  <h2>打开一个文本文件就能执行命令：Vim的modeline漏洞</h2>
+  <p class="meta">2027-01-02 · by werbo, founder of The Anchor Index · 短帖版在 <a href="https://x.com/smartprosss">X @smartprosss</a></p>
+  <p class="lede">不用点链接、不用运行脚本，打开一个README就够了。编辑器是最被低估的攻击面。</p>
+  <p>12月27日，Vim项目发布六个安全修复，其中最重的是CVE-2026-160591（GHSA-f7c2-f595-5frh，CVSS v4 8.5分）：终端版Vim在9.2.1608之前，特制文件里的modeline可以绕过严格模式设置终端键码，把终端自动回复的光标位置当成按键，从而以打开者的权限执行文件作者选定的命令。图形版不受影响，PoC已公开，暂无在野利用报告。</p>
+  <p>为什么这条值得普通人看？因为Vim预装在大量Linux与macOS机器上，开发者克隆陌生仓库后顺手vim README是肌肉记忆。攻击不需要文件有特殊扩展名，也不需要你再按任何键——“只是看一眼”这个动作本身成了执行入口。同批另外五个中危漏洞涉及Ruby、Cucumber、目录名与文件浏览器，9.2.1611一次全修。</p>
+  <p>行动清单很短：vim --version看补丁号，升到9.2.1611或发行版的等效安全更新；注意12月31日Debian多个分支仍列为未修复，只看版本号大版本没用，要看发行版安全追踪。临时缓解是关modeline，但这会误伤正常工作流，升级才是正解。</p>
+  <p>老工具不等于安全工具。用了三十年的编辑器，攻击面随终端协议一起长大——保持更新这件事，对“只是个编辑器”同样成立。</p>
+  <p>来源：<a href="https://securityreview.com/news/vim-fixes-flaw-that-lets-a-text-file-run-commands-when-opened-in-a-terminal">漏洞机制与Debian状态</a>、<a href="https://hard.fyi/live/vim-text-file-command-execution-dec-2026/">六个修复版本对照</a>。</p>
+</Base>

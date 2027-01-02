@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="关了隐私开关，代码还是出去了：Codex误传七个月" description="OpenAI承认Codex桌面端自2026年6月起，即使关闭分析与训练开关，仍会上传本地Git diff，每轮最高1MiB。开关分层失效时，用户能做什么。">
+  <h2>关了隐私开关，代码还是出去了：Codex误传七个月</h2>
+  <p class="meta">2027-01-02 · by werbo, founder of The Anchor Index · 短帖版在 <a href="https://x.com/smartprosss">X @smartprosss</a></p>
+  <p class="lede">两个开关都关了，代码还是离开了电脑。这不是用户操作失误，是开关本身只管了一半的路。</p>
+  <p>12月31日，OpenAI的Codex负责人Thibault Sottiaux在X上承认：2026年6月上线的桌面端bug，会在每轮对话后把本地代码变更发到OpenAI服务器，即使分析（analytics）已关闭。处理Git diff的代码走了另一条路径，绕过了本该检查设置的环节。安全公司Mooth与GitHub issue #71902的报告者分别在macOS与Linux上复现：只发一句“hi”，未提交的修改、未跟踪文件、甚至测试用的.env.local都以明文进了分析事件，每轮最高1MiB，服务器回200。</p>
+  <p>OpenAI的说法分三层：功能已禁用、服务器端开始丢弃这类事件；训练开关在服务器端强制执行，关了训练的用户数据没被用于训练；已上传数据未处理、正在删除，且不保留记录，所以无法告诉任何人到底传走了什么。最后一句最扎心：删除保护了隐私，也同时抹掉了追责的证据。删除进度1月1日更新为批量删除约需五天。</p>
+  <p>这件事的教训不在某一家公司。隐私开关通常分三层：客户端发不发、服务器收不收、收到后用不用。用户能看见的只有第一层，而这次恰好是第一层失效、后两层兜底。对普通人的可执行结论很具体：如果6月以来用过Codex桌面端打开含密钥的仓库，把那些未提交文件里的密钥轮换一遍；敏感仓库优先用独立CLI或API key模式（报告称未受影响）；.gitignore不是保险箱，未被忽略的临时文件同样会被打包。</p>
+  <p>信任的修复方式也值得记下：承认、关功能、服务器丢弃、承诺审计并公布分析清单。做没做到，看后续清单，不看道歉帖的转发量。</p>
+  <p>来源：<a href="https://agentwire.news/a/2027-01-01-openai-confirms-a-codex-app-bug-sent-users-local-code-changes-to-its-servers">OpenAI确认报道（Sottiaux原帖引述）</a>、<a href="https://www.developersdigest.tech/blog/codex-desktop-raw-git-diffs-analytics-disabled-2027">复现细节与删除进度更新</a>。</p>
+</Base>
